@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Fruits</title>
+
+    <style>
+        * {
+          box-sizing: border-box;
+        }
+
+        body {
+          font-family: 'Open Sans', sans-serif;
+          line-height: 1.5;
+        }
+
+        table {
+          border-collapse: collapse;
+        }
+
+        th,
+        caption {
+          text-align: start;
+        }
+
+        caption {
+          margin-block: 0.75rem;
+        }
+
+        thead th:not(:first-child),
+        td {
+          text-align: end;
+        }
+
+        th,
+        td {
+          border: 1px solid;
+        }
+
+        thead {
+          border-block-end: 2px solid;
+          background: whitesmoke;
+        }
+
+        tfoot {
+          border-block: 2px solid;
+          background: whitesmoke;
+        }
+
+        th,
+        td {
+          border: 1px solid lightgrey;
+          padding: 0.25rem 0.75rem;
+        }
+    </style>
+</head>
+<body>
+
+
+    <table>
+        <thead>
+            <tr>
+                <th scope="col">Id</th>
+                <th scope="col">Name of fruit</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for fruit in fruits %}
+                <tr>
+                    <th scope="row"><a href="http://127.0.0.1:5000/fruit/{{fruit['id']}}">{{fruit["id"]}}</a></th>
+                    <td>{{fruit["name"]}}</td>
+                </tr>
+            {%endfor%}
+        </tbody>
+    </table>
+
+</body>
+</html>
